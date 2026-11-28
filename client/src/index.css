@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+:root {
+  --brand-deep: #4E2B7B;
+  --brand-mid: #6D4A9E;
+  --brand-lavender: #AC90C1;
+  --brand-tint: #CEBBD9;
+  --brand-surface: #EDEAF3;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #ffffff;
+    color: #0f172a;
+    margin: 0;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.brand-gradient-text {
+  background: linear-gradient(135deg, #4E2B7B 0%, #6D4A9E 55%, #AC90C1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-gradient-bg {
+  background: linear-gradient(135deg, #4E2B7B 0%, #6D4A9E 100%);
+}
+
+.connect-bg {
+  background: radial-gradient(circle at 80% 35%, rgba(109, 74, 158, 0.35) 0%, transparent 55%),
+              linear-gradient(135deg, #1b0b33 0%, #2d1452 50%, #150729 100%);
+}
