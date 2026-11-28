@@ -137,7 +137,7 @@ export default function WebDevelopmentSection({ onOpenContact }: WebDevelopmentS
               <div className="mt-8 pt-6 border-t border-[#EDEAF3]">
                 <button
                   onClick={onOpenContact}
-                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-[#4E2B7B] bg-[#EDEAF3] hover:bg-[#4E2B7B] hover:text-white transition-all cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white brand-gradient-bg shadow-md shadow-[#4E2B7B]/20 hover:opacity-95 hover:-translate-y-0.5 transition-all cursor-pointer"
                 >
                   Build a WordPress Site
                   <ArrowUpRight className="w-4 h-4" />
@@ -216,7 +216,7 @@ export default function WebDevelopmentSection({ onOpenContact }: WebDevelopmentS
               <div className="mt-8 pt-6 border-t border-[#EDEAF3]">
                 <button
                   onClick={onOpenContact}
-                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white brand-gradient-bg shadow-md shadow-[#4E2B7B]/20 hover:opacity-95 transition-all cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white brand-gradient-bg shadow-md shadow-[#4E2B7B]/20 hover:opacity-95 hover:-translate-y-0.5 transition-all cursor-pointer"
                 >
                   Build a Custom Application
                   <ArrowUpRight className="w-4 h-4" />
