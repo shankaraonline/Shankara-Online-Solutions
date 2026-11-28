@@ -22,16 +22,17 @@ When speaking with clients, prospects, or partners, they should immediately see 
    - Free plug-and-play e-commerce platform for small sellers with Phone OTP login, WhatsApp store sharing, UPI payments (QR & deep-link with screenshot verification), order tracking, and CSV sales reports.
    - **Tech Stack:** React 19, TypeScript, Tailwind CSS, Vite, Node.js, Express 5, MongoDB, Cloudflare R2.
 
-4. **Connect Inside Out** (`ConnectInsideOutSection`)
-   - Digital talk show & media vertical exploring the human journey, personal branding, authentic storytelling, and conscious leadership.
-
-5. **Task Flow** (`TaskFlowSection`)
+4. **Task Flow** (`TaskFlowSection`)
    - Internal workflow & monthly work scheduling system with 4-tier role-based access control (Superadmin, Admin, Employee, Client Portal).
    - **Architecture:** React (Bluehost), Node.js & Express.js (Render), MongoDB Atlas.
 
-6. **WorkFrame** (`WorkFrameSection`)
+5. **WorkFrame** (`WorkFrameSection`)
    - Dynamic multi-media portfolio & creative showcase platform with drag-and-drop prioritization for Instagram Reels, YouTube Shorts, Websites, and Behance.
    - **Architecture:** React & Node.js/Express (Vercel), MongoDB Atlas, GitHub Actions CI/CD.
+
+6. **ViewPoint** (`ViewPointSection`)
+   - Social analytics & omnichannel performance dashboard connecting with Google Sheets for live lead tracking, KPI cards, and PDF client reports.
+   - **Architecture:** React 19 & Vite, Node.js & Express, Google Sheets Live Sync, MongoDB Atlas.
 
 ---
 

@@ -41,12 +41,6 @@ export default function Footer({ onOpenContact }: FooterProps) {
               Zensos
             </a>
             <a
-              href="#connect-inside-out"
-              className="text-sm font-semibold text-slate-600 hover:text-[#432874] transition-colors"
-            >
-              Connect Inside Out
-            </a>
-            <a
               href="#task-flow"
               className="text-sm font-semibold text-slate-600 hover:text-[#4E2B7B] transition-colors"
             >
@@ -57,6 +51,12 @@ export default function Footer({ onOpenContact }: FooterProps) {
               className="text-sm font-semibold text-slate-600 hover:text-[#4E2B7B] transition-colors"
             >
               WorkFrame
+            </a>
+            <a
+              href="#viewpoint"
+              className="text-sm font-semibold text-slate-600 hover:text-[#4E2B7B] transition-colors"
+            >
+              ViewPoint
             </a>
             <button
               onClick={onOpenContact}

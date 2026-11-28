@@ -63,7 +63,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
             </span>
             <h3 className="text-2xl font-extrabold text-slate-900">Start a Conversation</h3>
             <p className="mt-1.5 text-sm text-slate-600">
-              Tell us about your project, Zensos store, or Connect Inside Out guest inquiry.
+              Tell us about your project, Zensos store, or custom tool requirements.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -103,7 +103,6 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                   <option>Custom Web App (React / Next.js)</option>
                   <option>WordPress Website (Elementor &amp; Astra)</option>
                   <option>Zensos Online Store</option>
-                  <option>Connect Inside Out — Guest Inquiry</option>
                 </select>
               </div>
 

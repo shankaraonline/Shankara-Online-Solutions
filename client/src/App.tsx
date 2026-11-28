@@ -3,9 +3,9 @@ import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import WebDevelopmentSection from './components/WebDevelopmentSection';
 import ZensosSection from './components/ZensosSection';
-import ConnectInsideOutSection from './components/ConnectInsideOutSection';
 import TaskFlowSection from './components/TaskFlowSection';
 import WorkFrameSection from './components/WorkFrameSection';
+import ViewPointSection from './components/ViewPointSection';
 import Footer from './components/Footer';
 import ContactModal from './components/ContactModal';
 
@@ -26,14 +26,14 @@ export function App() {
         {/* 3rd Section: Zensos E-Commerce Platform */}
         <ZensosSection onOpenContact={() => setContactOpen(true)} />
 
-        {/* 4th Section: Connect Inside Out Media Vertical */}
-        <ConnectInsideOutSection onOpenContact={() => setContactOpen(true)} />
-
-        {/* 5th Section: Task Flow Internal Workflow System */}
+        {/* 4th Section: Task Flow Internal Workflow System */}
         <TaskFlowSection onOpenContact={() => setContactOpen(true)} />
 
-        {/* 6th Section: WorkFrame Creative Showcase Platform */}
+        {/* 5th Section: WorkFrame Creative Showcase Platform */}
         <WorkFrameSection onOpenContact={() => setContactOpen(true)} />
+
+        {/* 6th Section: ViewPoint Analytics Dashboard */}
+        <ViewPointSection onOpenContact={() => setContactOpen(true)} />
       </main>
 
       <Footer onOpenContact={() => setContactOpen(true)} />

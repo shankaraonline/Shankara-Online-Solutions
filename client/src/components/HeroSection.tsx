@@ -1,4 +1,4 @@
-import { ArrowRight, Layers, ShoppingBag, Mic, Code2, Workflow } from 'lucide-react';
+import { ArrowRight, Layers, ShoppingBag, Code2, Workflow, BarChart3 } from 'lucide-react';
 
 interface HeroSectionProps {
   onOpenContact: () => void;
@@ -30,12 +30,12 @@ const ecosystems = [
     href: '#task-flow',
   },
   {
-    icon: Mic,
-    title: 'Connect Inside Out',
-    subtitle: 'Media Vertical',
+    icon: BarChart3,
+    title: 'ViewPoint Analytics',
+    subtitle: 'Omnichannel Dashboard',
     description:
-      'A digital talk show exploring the human journey, storytelling & conscious leadership.',
-    href: '#connect-inside-out',
+      'Live Google Sheet-synced dashboard turning lead & social data into instant visual insights.',
+    href: '#viewpoint',
   },
 ];
 
@@ -73,8 +73,9 @@ export default function HeroSection({ onOpenContact }: HeroSectionProps) {
           <p className="mt-5 text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto">
             At Shankara Online Solutions, we craft modern websites, full-stack web applications,
             and proprietary digital products like <strong className="text-[#4E2B7B]">Zensos</strong>,{' '}
-            <strong className="text-[#4E2B7B]">Task Flow</strong>, and{' '}
-            <strong className="text-[#4E2B7B]">WorkFrame</strong> — empowering businesses to launch
+            <strong className="text-[#4E2B7B]">Task Flow</strong>,{' '}
+            <strong className="text-[#4E2B7B]">WorkFrame</strong>, and{' '}
+            <strong className="text-[#4E2B7B]">ViewPoint</strong> — empowering businesses to launch
             faster and scale effortlessly.
           </p>
 

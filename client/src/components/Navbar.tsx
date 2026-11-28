@@ -9,9 +9,9 @@ const navLinks = [
   { label: 'Our Work', href: '#our-work' },
   { label: 'Web Development', href: '#web-development' },
   { label: 'Zensos', href: '#zensos' },
-  { label: 'Connect Inside Out', href: '#connect-inside-out' },
   { label: 'Task Flow', href: '#task-flow' },
   { label: 'WorkFrame', href: '#workframe' },
+  { label: 'ViewPoint', href: '#viewpoint' },
 ];
 
 export default function Navbar({ onOpenContact }: NavbarProps) {
