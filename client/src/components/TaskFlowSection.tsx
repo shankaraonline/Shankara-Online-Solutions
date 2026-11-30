@@ -3,12 +3,11 @@ import {
   Users,
   CheckSquare,
   Briefcase,
-  Code2,
-  Server,
-  Database,
-  Globe,
-  ArrowRight,
   CalendarClock,
+  BellOff,
+  CalendarCheck,
+  ListChecks,
+  ArrowRight,
 } from 'lucide-react';
 
 interface TaskFlowSectionProps {
@@ -19,56 +18,46 @@ const roles = [
   {
     icon: ShieldCheck,
     title: 'Superadmin',
-    description: 'Master control over tasks, projects, services, admins & global settings.',
+    description: 'Full control over all projects, services, team members, and company settings.',
   },
   {
     icon: Users,
     title: 'Admin',
-    description: 'Assigns incoming tasks, onboards employees & monitors workload.',
+    description: 'Assigns incoming tasks to the right team members and tracks daily workload.',
   },
   {
     icon: CheckSquare,
     title: 'Employee',
-    description: 'Daily & monthly execution dashboard with frictionless status tracking.',
+    description: 'Clear daily & monthly to-do list to finish work and update status in one click.',
   },
   {
     icon: Briefcase,
     title: 'Client Portal',
-    description: 'Creates task requests with delivery dates & tracks progress transparently.',
+    description: 'Clients submit new requests with target dates and see live work progress.',
   },
 ];
 
-const architecture = [
+const benefits = [
   {
-    icon: Code2,
-    layer: 'Frontend (SPA)',
-    tech: 'React',
-    deploy: 'Bluehost',
+    icon: CalendarClock,
+    title: 'Monthly & Daily Planner',
+    description: 'Plan the entire month in advance and break work down day by day.',
   },
   {
-    icon: Server,
-    layer: 'Backend & REST APIs',
-    tech: 'Node.js & Express.js',
-    deploy: 'Render',
+    icon: BellOff,
+    title: 'No More Follow-Up Calls',
+    description: 'Everyone sees what is due today without endless reminder messages.',
   },
   {
-    icon: Database,
-    layer: 'Cloud Database',
-    tech: 'MongoDB Atlas',
-    deploy: 'Atlas Cloud',
+    icon: CalendarCheck,
+    title: 'Client Delivery Dates',
+    description: 'Clients pick their required delivery dates directly when creating a task.',
   },
   {
-    icon: Globe,
-    layer: 'Access Control',
-    tech: '4-Tier RBAC',
-    deploy: 'Production',
+    icon: ListChecks,
+    title: 'Transparent Progress',
+    description: 'Managers and clients always know which tasks are pending, active, or done.',
   },
-];
-
-const highlights = [
-  'Monthly work scheduling with daily breakdown',
-  'Client task portal with custom delivery date picker',
-  'Automated delegation eliminating recurring follow-ups',
 ];
 
 export default function TaskFlowSection({ onOpenContact }: TaskFlowSectionProps) {
@@ -76,11 +65,11 @@ export default function TaskFlowSection({ onOpenContact }: TaskFlowSectionProps)
     <section id="task-flow" className="bg-white py-12 sm:py-16 border-b border-[#EDEAF3]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Side: Overview & 4-Tier Roles */}
+          {/* Left Side: Why We Built It & Role Views */}
           <div className="lg:col-span-6 space-y-5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EDEAF3] border border-[#CEBBD9] text-[#4E2B7B] text-xs font-bold uppercase tracking-wider">
               <CalendarClock className="w-3.5 h-3.5 text-[#6D4A9E]" />
-              Full-Stack Web App • Production
+              Team &amp; Client Workflow Tool
             </div>
 
             <div>
@@ -88,17 +77,16 @@ export default function TaskFlowSection({ onOpenContact }: TaskFlowSectionProps)
                 Task <span className="brand-gradient-text">Flow</span>
               </h2>
               <p className="mt-1 text-sm font-bold text-[#6D4A9E]">
-                Internal Workflow &amp; Monthly Work Scheduling System
+                Monthly Work Scheduling &amp; Daily Task Tracker
               </p>
             </div>
 
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Built for Shankara Online Solutions to eliminate daily follow-ups and automate
-              project task delegation — combining a monthly work scheduler, daily task tracking,
-              client-initiated task requests, and 4-tier role-based access control.
+              One organized system where teams and clients schedule monthly work, assign daily
+              tasks, and track completion without constant follow-up calls.
             </p>
 
-            {/* 4-Tier RBAC Modules */}
+            {/* Who Uses It */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               {roles.map((role) => {
                 const Icon = role.icon;
@@ -130,54 +118,34 @@ export default function TaskFlowSection({ onOpenContact }: TaskFlowSectionProps)
             </div>
           </div>
 
-          {/* Right Side: Architecture & Deployment Pipeline */}
+          {/* Right Side: How It Helps */}
           <div className="lg:col-span-6">
-            <div className="bg-[#EDEAF3]/45 rounded-3xl p-6 sm:p-8 border border-[#CEBBD9]/80 space-y-6">
+            <div className="bg-[#EDEAF3]/45 rounded-3xl p-6 sm:p-8 border border-[#CEBBD9]/80 space-y-5">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-[#6D4A9E]">
-                  Architecture &amp; Deployment Pipeline
+                  Key Features
                 </span>
                 <h3 className="mt-1 text-xl font-extrabold text-slate-900">
-                  Cloud-Deployed Full-Stack System
+                  Organized Work, Zero Daily Friction
                 </h3>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {architecture.map((item) => {
+                {benefits.map((item) => {
                   const Icon = item.icon;
                   return (
                     <div
-                      key={item.layer}
-                      className="bg-white rounded-2xl p-4 border border-[#CEBBD9]/70 shadow-2xs"
+                      key={item.title}
+                      className="bg-white rounded-2xl p-4 border border-[#CEBBD9]/70 shadow-2xs space-y-2"
                     >
-                      <div className="flex items-center justify-between mb-2">
-                        <div className="w-9 h-9 rounded-xl bg-[#EDEAF3] flex items-center justify-center">
-                          <Icon className="w-4 h-4 text-[#4E2B7B]" />
-                        </div>
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#EDEAF3] text-[#4E2B7B] text-[11px] font-bold">
-                          {item.deploy}
-                        </span>
+                      <div className="w-9 h-9 rounded-xl bg-[#EDEAF3] flex items-center justify-center">
+                        <Icon className="w-4 h-4 text-[#4E2B7B]" />
                       </div>
-                      <div className="text-sm font-extrabold text-slate-900">{item.tech}</div>
-                      <div className="text-xs text-slate-500 mt-0.5">{item.layer}</div>
+                      <div className="text-sm font-extrabold text-slate-900">{item.title}</div>
+                      <p className="text-xs text-slate-600 leading-relaxed">{item.description}</p>
                     </div>
                   );
                 })}
-              </div>
-
-              {/* Core Highlights */}
-              <div className="bg-white rounded-2xl p-5 border border-[#CEBBD9]/70 space-y-2.5">
-                <div className="text-xs font-bold uppercase tracking-wider text-[#4E2B7B]">
-                  Core Highlights
-                </div>
-                <ul className="space-y-1.5">
-                  {highlights.map((pt) => (
-                    <li key={pt} className="flex items-center gap-2 text-xs sm:text-sm text-slate-600">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#6D4A9E] shrink-0" />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
             </div>
           </div>

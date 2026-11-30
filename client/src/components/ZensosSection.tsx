@@ -1,29 +1,50 @@
 import { useState, useEffect } from 'react';
 import {
   ArrowRight,
-  Code2,
-  Cpu,
-  Database,
-  Server,
-  Zap,
-  Palette,
-  Cloud,
-  Route,
+  PhoneCall,
+  Package,
+  Link2,
+  QrCode,
+  ClipboardList,
+  SlidersHorizontal,
 } from 'lucide-react';
 
 interface ZensosSectionProps {
   onOpenContact: () => void;
 }
 
-const techStack = [
-  { name: 'React 19', role: 'Frontend UI', icon: Code2 },
-  { name: 'TypeScript', role: 'Type-Safe Code', icon: Cpu },
-  { name: 'Tailwind CSS', role: 'Styling System', icon: Palette },
-  { name: 'Vite', role: 'Build Tool', icon: Zap },
-  { name: 'Node.js', role: 'Runtime', icon: Server },
-  { name: 'Express 5', role: 'Backend API', icon: Route },
-  { name: 'MongoDB', role: 'Database', icon: Database },
-  { name: 'Cloudflare R2', role: 'Media Storage', icon: Cloud },
+const features = [
+  {
+    icon: PhoneCall,
+    title: 'Phone OTP Login',
+    description: 'Create and open your store in minutes using just your mobile number.',
+  },
+  {
+    icon: Package,
+    title: 'Product & Variant Catalog',
+    description: 'Add photos, sizes, categories, MRP, and selling prices effortlessly.',
+  },
+  {
+    icon: Link2,
+    title: 'Your Own Store Link',
+    description: 'Get a clean link (/store/my-shop) ready to share on WhatsApp.',
+  },
+  {
+    icon: QrCode,
+    title: 'Direct Payments (T+2 Days)',
+    description:
+      'Built-in Razorpay checkout settles directly to your bank account in 2 days — no screenshot verification needed.',
+  },
+  {
+    icon: ClipboardList,
+    title: 'Order & Sales Tracking',
+    description: 'Manage customer orders, update status, and export CSV sales reports.',
+  },
+  {
+    icon: SlidersHorizontal,
+    title: 'Custom Store Branding',
+    description: 'Add your own banners, social links, and delivery charges anytime.',
+  },
 ];
 
 const slides = [
@@ -62,7 +83,7 @@ export default function ZensosSection({ onOpenContact }: ZensosSectionProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Left Content */}
-          <div className="lg:col-span-6 space-y-6">
+          <div className="lg:col-span-6 space-y-5">
             {/* Zensos Logo on Left */}
             <div>
               <img
@@ -75,48 +96,34 @@ export default function ZensosSection({ onOpenContact }: ZensosSectionProps) {
               </p>
             </div>
 
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-              Zensos is a free platform by Shankara Online for small sellers to create online
-              stores in under 10 minutes, share public store links on WhatsApp, accept direct
-              UPI payments, and manage orders — all in one place.
+            {/* Short Intro */}
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
+              A free plug-and-play online store builder where local sellers can launch their own
+              shop in under 10 minutes, share links on WhatsApp, and receive direct Razorpay
+              payments with zero commission.
             </p>
 
-            {/* Why Zensos Was Developed */}
-            <div className="bg-white rounded-2xl p-5 sm:p-6 border border-[#CEBBD9]/70 shadow-xs space-y-2.5">
-              <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#4E2B7B]">
-                Why We Developed Zensos
-              </h3>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Small sellers often struggle with high marketplace commissions and complex setups.
-                We built Zensos so anyone can register via{' '}
-                <strong className="text-slate-800">Phone OTP</strong>, manage products with
-                variants &amp; pricing, share a{' '}
-                <strong className="text-slate-800">custom store link</strong>, accept{' '}
-                <strong className="text-slate-800">UPI payments (QR &amp; deep-link)</strong>{' '}
-                with screenshot verification, and track orders &amp; CSV sales reports with{' '}
-                <strong className="text-slate-800">0% commission</strong>.
-              </p>
-            </div>
-
-            {/* Technologies Used */}
+            {/* Key Features Grid */}
             <div>
               <div className="text-xs font-bold uppercase tracking-wider text-[#4E2B7B] mb-3">
-                Technologies Used to Build Zensos
+                Key Features
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                {techStack.map((tech) => {
-                  const Icon = tech.icon;
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {features.map((feat) => {
+                  const Icon = feat.icon;
                   return (
                     <div
-                      key={tech.name}
-                      className="flex items-center gap-2 bg-white px-3 py-2.5 rounded-xl border border-[#CEBBD9]/70 shadow-2xs"
+                      key={feat.title}
+                      className="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-[#CEBBD9]/70 shadow-2xs"
                     >
-                      <Icon className="w-4 h-4 text-[#4E2B7B] shrink-0" />
+                      <div className="w-8 h-8 rounded-lg bg-[#EDEAF3] flex items-center justify-center shrink-0 mt-0.5">
+                        <Icon className="w-4 h-4 text-[#4E2B7B]" />
+                      </div>
                       <div className="min-w-0">
-                        <div className="text-xs font-bold text-slate-900 truncate">
-                          {tech.name}
-                        </div>
-                        <div className="text-[11px] text-slate-500 truncate">{tech.role}</div>
+                        <div className="text-xs font-bold text-slate-900">{feat.title}</div>
+                        <p className="text-[11px] text-slate-600 leading-snug mt-0.5">
+                          {feat.description}
+                        </p>
                       </div>
                     </div>
                   );
@@ -124,7 +131,7 @@ export default function ZensosSection({ onOpenContact }: ZensosSectionProps) {
               </div>
             </div>
 
-            <div className="pt-2 flex flex-wrap items-center gap-4">
+            <div className="pt-1 flex flex-wrap items-center gap-4">
               <button
                 onClick={onOpenContact}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white bg-[#FF6B1A] hover:bg-[#e55a0e] shadow-md shadow-orange-500/20 transition-all cursor-pointer"

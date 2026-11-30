@@ -3,10 +3,10 @@ import {
   FolderKanban,
   Film,
   Globe,
-  Code2,
-  Server,
-  Database,
-  GitBranch,
+  Move,
+  Share2,
+  FolderCheck,
+  Eye,
   ArrowRight,
   Sparkles,
 } from 'lucide-react';
@@ -18,57 +18,47 @@ interface WorkFrameSectionProps {
 const modules = [
   {
     icon: LayoutGrid,
-    title: 'Admin Panel',
-    description: 'Assign media items into project categories, reorder items & manage assets.',
+    title: 'Simple Admin Control',
+    description: 'Easily add new videos or websites, organize them by project, and update anytime.',
   },
   {
     icon: FolderKanban,
-    title: 'Category Prioritization',
-    description: 'Drag-and-drop category ordering to highlight high-priority client projects.',
+    title: 'Highlight Key Projects',
+    description: 'Move your most important client categories to the top with simple drag-and-drop.',
   },
   {
     icon: Film,
-    title: 'Trending Media Ordering',
-    description: 'Drag-and-drop sorting for Instagram Reels and YouTube Shorts.',
+    title: 'Trending Reels & Shorts',
+    description: 'Arrange Instagram Reels and YouTube Shorts in the exact order you want clients to see.',
   },
   {
     icon: Globe,
-    title: 'Website & Behance Portal',
-    description: 'Priority-based website showcase with direct Behance portfolio integration.',
+    title: 'Websites & Behance',
+    description: 'Showcase your best websites alongside direct links to your Behance portfolio.',
   },
 ];
 
-const architecture = [
+const benefits = [
   {
-    icon: Code2,
-    layer: 'Client (Frontend)',
-    tech: 'React',
-    deploy: 'Vercel',
+    icon: Eye,
+    title: 'Clean Tabbed View',
+    description: 'Clients can browse Reels, Shorts, Websites, and Behance in one neat place.',
   },
   {
-    icon: Server,
-    layer: 'Server (Backend)',
-    tech: 'Node.js & Express',
-    deploy: 'Vercel',
+    icon: Move,
+    title: 'Drag & Drop Ordering',
+    description: 'Change what appears first in seconds — no technical help required.',
   },
   {
-    icon: Database,
-    layer: 'Cloud Database',
-    tech: 'MongoDB Atlas',
-    deploy: 'Atlas Cloud',
+    icon: FolderCheck,
+    title: 'Project-Wise Grouping',
+    description: 'Keep every client’s creative deliverables grouped cleanly under their brand.',
   },
   {
-    icon: GitBranch,
-    layer: 'CI/CD & Branches',
-    tech: 'GitHub Actions',
-    deploy: 'GitHub',
+    icon: Share2,
+    title: 'One Link for Pitches',
+    description: 'Share a single organized portfolio link instead of sending dozens of files.',
   },
-];
-
-const highlights = [
-  'Tabbed layout for Reels, Shorts, Websites & Behance',
-  'Interactive Drag & Drop ordering for categories & media',
-  'Unified monorepo with clean client/ & server/ separation',
 ];
 
 export default function WorkFrameSection({ onOpenContact }: WorkFrameSectionProps) {
@@ -79,63 +69,43 @@ export default function WorkFrameSection({ onOpenContact }: WorkFrameSectionProp
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Side: Architecture & Deployment Pipeline */}
+          {/* Left Side: How It Helps */}
           <div className="lg:col-span-6 order-2 lg:order-1">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#CEBBD9]/80 shadow-xs space-y-6">
+            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#CEBBD9]/80 shadow-xs space-y-5">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-[#6D4A9E]">
-                  Architecture &amp; Deployment Pipeline
+                  Key Features
                 </span>
                 <h3 className="mt-1 text-xl font-extrabold text-slate-900">
-                  Unified Monorepo &amp; CI/CD Showcase
+                  Present Your Creative Work Like a Pro
                 </h3>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {architecture.map((item) => {
+                {benefits.map((item) => {
                   const Icon = item.icon;
                   return (
                     <div
-                      key={item.layer}
-                      className="bg-[#EDEAF3]/45 rounded-2xl p-4 border border-[#CEBBD9]/70"
+                      key={item.title}
+                      className="bg-[#EDEAF3]/45 rounded-2xl p-4 border border-[#CEBBD9]/70 space-y-2"
                     >
-                      <div className="flex items-center justify-between mb-2">
-                        <div className="w-9 h-9 rounded-xl bg-white border border-[#CEBBD9]/70 flex items-center justify-center">
-                          <Icon className="w-4 h-4 text-[#4E2B7B]" />
-                        </div>
-                        <span className="px-2.5 py-0.5 rounded-full bg-white text-[#4E2B7B] text-[11px] font-bold border border-[#CEBBD9]/60">
-                          {item.deploy}
-                        </span>
+                      <div className="w-9 h-9 rounded-xl bg-white border border-[#CEBBD9]/70 flex items-center justify-center">
+                        <Icon className="w-4 h-4 text-[#4E2B7B]" />
                       </div>
-                      <div className="text-sm font-extrabold text-slate-900">{item.tech}</div>
-                      <div className="text-xs text-slate-500 mt-0.5">{item.layer}</div>
+                      <div className="text-sm font-extrabold text-slate-900">{item.title}</div>
+                      <p className="text-xs text-slate-600 leading-relaxed">{item.description}</p>
                     </div>
                   );
                 })}
               </div>
-
-              {/* Core Highlights */}
-              <div className="bg-[#EDEAF3]/45 rounded-2xl p-5 border border-[#CEBBD9]/70 space-y-2.5">
-                <div className="text-xs font-bold uppercase tracking-wider text-[#4E2B7B]">
-                  Core Highlights
-                </div>
-                <ul className="space-y-1.5">
-                  {highlights.map((pt) => (
-                    <li key={pt} className="flex items-center gap-2 text-xs sm:text-sm text-slate-600">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#6D4A9E] shrink-0" />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
             </div>
           </div>
 
-          {/* Right Side: Overview & Key Modules */}
+          {/* Right Side: Why We Built It & Key Features */}
           <div className="lg:col-span-6 space-y-5 order-1 lg:order-2">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#CEBBD9] text-[#4E2B7B] text-xs font-bold uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5 text-[#6D4A9E]" />
-              Full-Stack Showcase Platform • Production
+              Creative Showcase Platform
             </div>
 
             <div>
@@ -143,17 +113,16 @@ export default function WorkFrameSection({ onOpenContact }: WorkFrameSectionProp
                 Work<span className="brand-gradient-text">Frame</span>
               </h2>
               <p className="mt-1 text-sm font-bold text-[#6D4A9E]">
-                Dynamic Multi-Media Portfolio &amp; Creative Showcase Platform
+                All-in-One Portfolio for Reels, Shorts, Websites &amp; Designs
               </p>
             </div>
 
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Built for Shankara Online Solutions to display company creative work in an intuitive
-              tabbed experience — featuring drag-and-drop prioritization for Instagram Reels,
-              YouTube Shorts, Websites, and direct Behance integration.
+              A clean, easy-to-browse creative showcase where all your Instagram Reels, YouTube
+              Shorts, websites, and design work live in one place with your best projects on top.
             </p>
 
-            {/* 4 Key Modules */}
+            {/* 4 Key Features */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               {modules.map((mod) => {
                 const Icon = mod.icon;

@@ -8,33 +8,33 @@ const ecosystems = [
   {
     icon: ShoppingBag,
     title: 'Zensos E-Commerce',
-    subtitle: 'Proprietary SaaS',
+    subtitle: 'Online Store Builder',
     description:
-      'Free plug-and-play store builder with WhatsApp sharing, UPI payments & 0% commission.',
+      'Helps small sellers launch an online store in 10 minutes, share on WhatsApp & accept UPI with 0% commission.',
     href: '#zensos',
   },
   {
     icon: Code2,
     title: 'Web Engineering',
-    subtitle: 'WordPress & Custom',
+    subtitle: 'Websites & Custom Apps',
     description:
-      'Elementor + Astra WordPress sites and scalable React, Next.js, Node.js & MongoDB apps.',
+      'Business websites on WordPress and custom web applications tailored to help your brand grow online.',
     href: '#web-development',
   },
   {
     icon: Workflow,
     title: 'Task Flow & WorkFrame',
-    subtitle: 'Internal & Showcase Tools',
+    subtitle: 'Team & Showcase Tools',
     description:
-      'Automated workflow scheduling systems and dynamic multi-media portfolio platforms.',
+      'Eliminate daily work follow-ups with monthly task planning and present all creative work in one place.',
     href: '#task-flow',
   },
   {
     icon: BarChart3,
     title: 'ViewPoint Analytics',
-    subtitle: 'Omnichannel Dashboard',
+    subtitle: 'Insights Dashboard',
     description:
-      'Live Google Sheet-synced dashboard turning lead & social data into instant visual insights.',
+      'Connects directly to Google Sheets to turn long lead & social data into quick, easy-to-read visual reports.',
     href: '#viewpoint',
   },
 ];
