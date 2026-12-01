@@ -1,4 +1,5 @@
 import { ArrowRight, Layers, ShoppingBag, Code2, Workflow, BarChart3 } from 'lucide-react';
+import HeroThreeBackground from './HeroThreeBackground';
 
 interface HeroSectionProps {
   onOpenContact: () => void;
@@ -10,7 +11,7 @@ const ecosystems = [
     title: 'Zensos E-Commerce',
     subtitle: 'Online Store Builder',
     description:
-      'Helps small sellers launch an online store in 10 minutes, share on WhatsApp & accept UPI with 0% commission.',
+      'Helps small sellers launch an online store in 10 minutes, share on WhatsApp & accept Razorpay with 0% commission.',
     href: '#zensos',
   },
   {
@@ -18,7 +19,7 @@ const ecosystems = [
     title: 'Web Engineering',
     subtitle: 'Websites & Custom Apps',
     description:
-      'Business websites on WordPress and custom web applications tailored to help your brand grow online.',
+      'CMS & e-commerce websites across multiple platforms, plus custom-coded web applications built to scale.',
     href: '#web-development',
   },
   {
@@ -43,91 +44,75 @@ export default function HeroSection({ onOpenContact }: HeroSectionProps) {
   return (
     <section
       id="our-work"
-      className="relative overflow-hidden bg-white min-h-[calc(100vh-6rem)] flex flex-col justify-center py-12 sm:py-16 border-b border-[#EDEAF3]"
+      className="relative overflow-hidden min-h-[calc(100vh-6rem)] flex flex-col justify-center py-8 sm:py-10 bg-gradient-to-br from-[#1B0742] via-[#2A0E5C] to-[#13042E] text-white"
     >
-      {/* Subtle architectural dot-grid + soft lavender glows on white background */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)] bg-[radial-gradient(#CEBBD9_1.2px,transparent_1.2px)] [background-size:24px_24px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-28 right-[-6%] w-[520px] h-[520px] rounded-full bg-[#EDEAF3] blur-3xl opacity-80"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 left-[-6%] w-[440px] h-[440px] rounded-full bg-[#CEBBD9]/45 blur-3xl"
-      />
+      {/* Three.js Dotted Particle Wave Surface */}
+      <HeroThreeBackground />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         {/* Centered Hero Copy */}
         <div className="max-w-5xl mx-auto text-center">
-          <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-slate-900 leading-[1.15]">
-            Building Digital Products,
+          <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight text-white leading-[1.15]">
+            We Create <span className="text-[#AC90C1]">Infinite</span>
             <br className="hidden sm:inline" />{' '}
-            <span className="brand-gradient-text lg:whitespace-nowrap">
-              Custom Platforms &amp; Scalable Tools
-            </span>
+            <span className="text-[#AC90C1]">Possibilities</span> To Grow!
           </h1>
 
-          <p className="mt-5 text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto">
+          <p className="mt-4 text-base sm:text-lg text-[#EDEAF3]/85 leading-relaxed max-w-2xl mx-auto">
             At Shankara Online Solutions, we craft modern websites, full-stack web applications,
-            and proprietary digital products like <strong className="text-[#4E2B7B]">Zensos</strong>,{' '}
-            <strong className="text-[#4E2B7B]">Task Flow</strong>,{' '}
-            <strong className="text-[#4E2B7B]">WorkFrame</strong>, and{' '}
-            <strong className="text-[#4E2B7B]">ViewPoint</strong> — empowering businesses to launch
+            and proprietary digital products like <strong className="text-white">Zensos</strong>,{' '}
+            <strong className="text-white">Task Flow</strong>,{' '}
+            <strong className="text-white">WorkFrame</strong>, and{' '}
+            <strong className="text-white">ViewPoint</strong> — empowering businesses to launch
             faster and scale effortlessly.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
             <a
               href="#web-development"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold text-white brand-gradient-bg shadow-lg shadow-[#4E2B7B]/25 hover:opacity-95 hover:-translate-y-0.5 transition-all"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold text-[#4E2B7B] bg-white shadow-lg shadow-black/20 hover:bg-[#EDEAF3] hover:-translate-y-0.5 transition-all"
             >
               Explore Our Work
               <ArrowRight className="w-4 h-4" />
             </a>
             <button
               onClick={onOpenContact}
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold text-[#4E2B7B] bg-white border border-[#CEBBD9] hover:border-[#4E2B7B] hover:bg-[#EDEAF3]/60 hover:-translate-y-0.5 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold text-white bg-white/10 border border-white/25 backdrop-blur-xs hover:bg-white/20 hover:-translate-y-0.5 transition-all cursor-pointer"
             >
-              <Layers className="w-4 h-4 text-[#6D4A9E]" />
+              <Layers className="w-4 h-4 text-[#CEBBD9]" />
               Discuss Your Project
             </button>
           </div>
         </div>
 
         {/* 4-Card Ecosystem Showcase */}
-        <div className="mt-12 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="mt-9 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {ecosystems.map((item) => {
             const Icon = item.icon;
             return (
               <a
                 key={item.title}
                 href={item.href}
-                className="group relative bg-white/95 backdrop-blur-xs rounded-2xl p-6 border border-[#CEBBD9]/75 shadow-sm hover:shadow-xl hover:border-[#6D4A9E] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden"
+                className="group relative bg-[#2C0E62]/70 backdrop-blur-md rounded-2xl p-5 border border-white/15 shadow-lg hover:bg-[#3A147D]/85 hover:border-[#AC90C1]/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden"
               >
-                {/* Top Accent Bar */}
-                <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#4E2B7B] via-[#6D4A9E] to-[#AC90C1] opacity-75 group-hover:opacity-100 transition-opacity" />
-
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-11 h-11 rounded-xl bg-[#EDEAF3] border border-[#CEBBD9] text-[#4E2B7B] flex items-center justify-center group-hover:bg-[#4E2B7B] group-hover:text-white transition-colors">
+                    <div className="w-11 h-11 rounded-xl bg-white/10 border border-white/15 text-[#EDEAF3] flex items-center justify-center group-hover:bg-white group-hover:text-[#4E2B7B] transition-colors">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#6D4A9E] bg-[#EDEAF3]/80 px-2.5 py-1 rounded-full">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#CEBBD9] bg-white/10 px-2.5 py-1 rounded-full">
                       {item.subtitle}
                     </span>
                   </div>
-                  <h2 className="text-lg font-extrabold text-slate-900 group-hover:text-[#4E2B7B] transition-colors">
+                  <h2 className="text-lg font-extrabold text-white group-hover:text-[#EDEAF3] transition-colors">
                     {item.title}
                   </h2>
-                  <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <p className="mt-2 text-xs sm:text-sm text-[#EDEAF3]/75 leading-relaxed">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="mt-5 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#4E2B7B]">
+                <div className="mt-5 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#CEBBD9] group-hover:text-white transition-colors">
                   Explore
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>

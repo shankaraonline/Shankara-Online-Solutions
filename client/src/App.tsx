@@ -30,7 +30,7 @@ export function App() {
         <TaskFlowSection onOpenContact={() => setContactOpen(true)} />
 
         {/* 5th Section: WorkFrame Creative Showcase Platform */}
-        <WorkFrameSection onOpenContact={() => setContactOpen(true)} />
+        <WorkFrameSection />
 
         {/* 6th Section: ViewPoint Analytics Dashboard */}
         <ViewPointSection onOpenContact={() => setContactOpen(true)} />

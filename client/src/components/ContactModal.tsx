@@ -101,7 +101,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                   className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-[#432874]"
                 >
                   <option>Custom Web App (React / Next.js)</option>
-                  <option>WordPress Website (Elementor &amp; Astra)</option>
+                  <option>Platform Website (WordPress / Shopify / Wix)</option>
                   <option>Zensos Online Store</option>
                 </select>
               </div>

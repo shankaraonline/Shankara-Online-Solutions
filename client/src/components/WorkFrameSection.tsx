@@ -7,13 +7,9 @@ import {
   Share2,
   FolderCheck,
   Eye,
-  ArrowRight,
+  ExternalLink,
   Sparkles,
 } from 'lucide-react';
-
-interface WorkFrameSectionProps {
-  onOpenContact: () => void;
-}
 
 const modules = [
   {
@@ -61,7 +57,7 @@ const benefits = [
   },
 ];
 
-export default function WorkFrameSection({ onOpenContact }: WorkFrameSectionProps) {
+export default function WorkFrameSection() {
   return (
     <section
       id="workframe"
@@ -144,13 +140,15 @@ export default function WorkFrameSection({ onOpenContact }: WorkFrameSectionProp
             </div>
 
             <div className="pt-1">
-              <button
-                onClick={onOpenContact}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white brand-gradient-bg shadow-md shadow-[#4E2B7B]/20 hover:opacity-95 transition-all cursor-pointer"
+              <a
+                href="https://workframe-shankaraonline.vercel.app/"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white brand-gradient-bg shadow-md shadow-[#4E2B7B]/20 hover:opacity-95 hover:-translate-y-0.5 transition-all"
               >
-                Explore Creative Showcase
-                <ArrowRight className="w-4 h-4" />
-              </button>
+                View Live Showcase
+                <ExternalLink className="w-4 h-4" />
+              </a>
             </div>
           </div>
         </div>
