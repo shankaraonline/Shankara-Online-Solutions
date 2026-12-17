@@ -1,10 +1,16 @@
 import { ArrowUpRight } from 'lucide-react';
 
 interface FooterProps {
+  onNavigateHome: (sectionId?: string) => void;
+  onOpenToolsPage: () => void;
   onOpenContact: () => void;
 }
 
-export default function Footer({ onOpenContact }: FooterProps) {
+export default function Footer({
+  onNavigateHome,
+  onOpenToolsPage,
+  onOpenContact,
+}: FooterProps) {
   return (
     <footer className="bg-white border-t border-[#EDEAF3] py-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -16,48 +22,40 @@ export default function Footer({ onOpenContact }: FooterProps) {
               className="h-11 w-auto object-contain"
             />
             <p className="text-sm text-slate-600 leading-relaxed">
-              Building scalable digital products, custom full-stack web applications, WordPress
-              websites, e-commerce platforms like Zensos, and purposeful media verticals.
+              Building scalable digital products, custom web applications, CMS websites,
+              e-commerce platforms like Zensos, and practical internal business tools.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-6 sm:gap-8">
-            <a
-              href="#our-work"
-              className="text-sm font-semibold text-slate-600 hover:text-[#432874] transition-colors"
+            <button
+              type="button"
+              onClick={() => onNavigateHome('our-work')}
+              className="text-sm font-semibold text-slate-600 hover:text-[#4E2B7B] transition-colors cursor-pointer"
             >
               Our Work
-            </a>
-            <a
-              href="#web-development"
-              className="text-sm font-semibold text-slate-600 hover:text-[#432874] transition-colors"
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigateHome('web-development')}
+              className="text-sm font-semibold text-slate-600 hover:text-[#4E2B7B] transition-colors cursor-pointer"
             >
               Web Development
-            </a>
-            <a
-              href="#zensos"
-              className="text-sm font-semibold text-slate-600 hover:text-[#432874] transition-colors"
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigateHome('zensos')}
+              className="text-sm font-semibold text-slate-600 hover:text-[#4E2B7B] transition-colors cursor-pointer"
             >
               Zensos
-            </a>
-            <a
-              href="#task-flow"
-              className="text-sm font-semibold text-slate-600 hover:text-[#4E2B7B] transition-colors"
+            </button>
+            <button
+              type="button"
+              onClick={onOpenToolsPage}
+              className="text-sm font-semibold text-slate-600 hover:text-[#4E2B7B] transition-colors cursor-pointer"
             >
-              Task Flow
-            </a>
-            <a
-              href="#workframe"
-              className="text-sm font-semibold text-slate-600 hover:text-[#4E2B7B] transition-colors"
-            >
-              WorkFrame
-            </a>
-            <a
-              href="#viewpoint"
-              className="text-sm font-semibold text-slate-600 hover:text-[#4E2B7B] transition-colors"
-            >
-              ViewPoint
-            </a>
+              Our Tools
+            </button>
             <button
               onClick={onOpenContact}
               className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-semibold text-white brand-gradient-bg hover:opacity-95 transition-all cursor-pointer"

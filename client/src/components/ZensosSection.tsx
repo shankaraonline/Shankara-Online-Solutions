@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import {
-  ArrowRight,
+  ExternalLink,
   PhoneCall,
   Package,
   Link2,
@@ -8,10 +8,6 @@ import {
   ClipboardList,
   SlidersHorizontal,
 } from 'lucide-react';
-
-interface ZensosSectionProps {
-  onOpenContact: () => void;
-}
 
 const features = [
   {
@@ -65,7 +61,7 @@ const slides = [
   },
 ];
 
-export default function ZensosSection({ onOpenContact }: ZensosSectionProps) {
+export default function ZensosSection() {
   const [currentSlide, setCurrentSlide] = useState(0);
 
   useEffect(() => {
@@ -132,13 +128,15 @@ export default function ZensosSection({ onOpenContact }: ZensosSectionProps) {
             </div>
 
             <div className="pt-1 flex flex-wrap items-center gap-4">
-              <button
-                onClick={onOpenContact}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white bg-[#FF6B1A] hover:bg-[#e55a0e] shadow-md shadow-orange-500/20 transition-all cursor-pointer"
+              <a
+                href="https://zensos.in/"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white bg-[#FF6B1A] hover:bg-[#e55a0e] shadow-md shadow-orange-500/20 transition-all"
               >
-                Launch Your Store
-                <ArrowRight className="w-4 h-4" />
-              </button>
+                Visit Zensos Website
+                <ExternalLink className="w-4 h-4" />
+              </a>
             </div>
           </div>
 

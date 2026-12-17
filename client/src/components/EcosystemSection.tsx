@@ -1,4 +1,16 @@
-import { ArrowRight, ShoppingBag, Code2, Workflow, BarChart3 } from 'lucide-react';
+import {
+  ArrowRight,
+  ShoppingBag,
+  Code2,
+  Workflow,
+  LayoutGrid,
+  BarChart3,
+  FileSpreadsheet,
+} from 'lucide-react';
+
+interface EcosystemSectionProps {
+  onOpenToolsPage: (toolId?: string) => void;
+}
 
 const ecosystems = [
   {
@@ -7,23 +19,35 @@ const ecosystems = [
     subtitle: 'Online Store Builder',
     description:
       'Helps small sellers launch an online store in 10 minutes, share on WhatsApp & accept Razorpay with 0% commission.',
-    href: '#zensos',
+    href: 'https://zensos.in/',
+    external: true,
   },
   {
     icon: Code2,
-    title: 'Web Engineering',
+    title: 'Website Developments & Custom Tools',
     subtitle: 'Websites & Custom Apps',
     description:
       'CMS & e-commerce websites across multiple platforms, plus custom-coded web applications built to scale.',
     href: '#web-development',
+    external: false,
   },
   {
     icon: Workflow,
-    title: 'Task Flow & WorkFrame',
-    subtitle: 'Team & Showcase Tools',
+    title: 'Task Flow',
+    subtitle: 'Monthly Work Planner',
     description:
-      'Eliminate daily work follow-ups with monthly task planning and present all creative work in one place.',
-    href: '#task-flow',
+      'Eliminate daily follow-up calls with monthly work scheduling, daily task tracking, and client portals.',
+    toolId: 'task-flow',
+    external: false,
+  },
+  {
+    icon: LayoutGrid,
+    title: 'WorkFrame',
+    subtitle: 'Creative Showcase',
+    description:
+      'Present Instagram Reels, YouTube Shorts, websites & designs in one organized, drag-and-drop portfolio.',
+    toolId: 'workframe',
+    external: false,
   },
   {
     icon: BarChart3,
@@ -31,11 +55,21 @@ const ecosystems = [
     subtitle: 'Insights Dashboard',
     description:
       'Connects directly to Google Sheets to turn long lead & social data into quick, easy-to-read visual reports.',
-    href: '#viewpoint',
+    toolId: 'viewpoint',
+    external: false,
+  },
+  {
+    icon: FileSpreadsheet,
+    title: 'ShankaraOM',
+    subtitle: 'Operations & Invoicing',
+    description:
+      'Unifies client tasks for your operations team and generates invoices automatically — no scattered docs or duplicate files.',
+    toolId: 'shankara-om',
+    external: false,
   },
 ];
 
-export default function EcosystemSection() {
+export default function EcosystemSection({ onOpenToolsPage }: EcosystemSectionProps) {
   return (
     <section id="what-we-build" className="bg-white py-12 sm:py-16 border-b border-[#EDEAF3]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -48,15 +82,15 @@ export default function EcosystemSection() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {/* 3-Column Grid (6 Cards) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {ecosystems.map((item) => {
             const Icon = item.icon;
-            return (
-              <a
-                key={item.title}
-                href={item.href}
-                className="group relative bg-white rounded-2xl p-6 border border-[#CEBBD9]/75 shadow-sm hover:shadow-xl hover:border-[#6D4A9E] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden"
-              >
+            const cardClasses =
+              'group relative bg-white rounded-2xl p-6 border border-[#CEBBD9]/75 shadow-sm hover:shadow-xl hover:border-[#6D4A9E] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden text-left cursor-pointer';
+
+            const inner = (
+              <>
                 <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#4E2B7B] via-[#6D4A9E] to-[#AC90C1] opacity-75 group-hover:opacity-100 transition-opacity" />
 
                 <div>
@@ -77,9 +111,34 @@ export default function EcosystemSection() {
                 </div>
 
                 <div className="mt-5 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#4E2B7B]">
-                  Explore
+                  {item.external ? 'Visit Website' : 'Explore'}
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>
+              </>
+            );
+
+            if (item.toolId) {
+              return (
+                <button
+                  key={item.title}
+                  type="button"
+                  onClick={() => onOpenToolsPage(item.toolId)}
+                  className={cardClasses}
+                >
+                  {inner}
+                </button>
+              );
+            }
+
+            return (
+              <a
+                key={item.title}
+                href={item.href}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noreferrer' : undefined}
+                className={cardClasses}
+              >
+                {inner}
               </a>
             );
           })}
