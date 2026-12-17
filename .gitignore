@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+**/dist/
+dist-ssr/
+
+# Environment variables
+.env
+**/.env
+.env.*
+!**/.env.example
+
+# Vite & editor caches
+.vite/
+**/.vite/
+*.local
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
