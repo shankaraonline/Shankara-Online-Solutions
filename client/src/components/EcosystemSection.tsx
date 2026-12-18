@@ -67,8 +67,8 @@ export default function EcosystemSection({ onOpenToolsPage }: EcosystemSectionPr
           </h2>
         </div>
 
-        {/* 3-Column Grid (5 Product Cards) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {/* Centered 3 + 2 Product Cards */}
+        <div className="flex flex-wrap justify-center gap-5">
           {ecosystems.map((item) => {
             const Icon = item.icon;
             return (
@@ -76,7 +76,7 @@ export default function EcosystemSection({ onOpenToolsPage }: EcosystemSectionPr
                 key={item.title}
                 type="button"
                 onClick={() => onOpenToolsPage(item.toolId)}
-                className="group relative bg-white rounded-2xl p-6 border border-[#CEBBD9]/75 shadow-sm hover:shadow-xl hover:border-[#6D4A9E] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden text-left cursor-pointer"
+                className="w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.834rem)] group relative bg-white rounded-2xl p-6 border border-[#CEBBD9]/75 shadow-sm hover:shadow-xl hover:border-[#6D4A9E] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden text-left cursor-pointer"
               >
                 <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#4E2B7B] via-[#6D4A9E] to-[#AC90C1] opacity-75 group-hover:opacity-100 transition-opacity" />
 
