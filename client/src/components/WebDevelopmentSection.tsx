@@ -50,7 +50,7 @@ export default function WebDevelopmentSection() {
           <div className="lg:col-span-6 space-y-6">
             <div>
               <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#EDEAF3] border border-[#CEBBD9] text-[#4E2B7B] text-xs font-bold uppercase tracking-wider mb-3">
-                Website Development
+                Websites &amp; Web Applications
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
                 Tailored <span className="brand-gradient-text">Web Solutions</span>
