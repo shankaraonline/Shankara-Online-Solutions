@@ -110,17 +110,12 @@ export default function ZensosSection() {
                   return (
                     <div
                       key={feat.title}
-                      className="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-[#CEBBD9]/70 shadow-2xs"
+                      className="flex items-center gap-3 bg-white px-4 py-3 rounded-xl border border-[#CEBBD9]/70 shadow-2xs"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-[#EDEAF3] flex items-center justify-center shrink-0 mt-0.5">
+                      <div className="w-9 h-9 rounded-lg bg-[#EDEAF3] flex items-center justify-center shrink-0">
                         <Icon className="w-4 h-4 text-[#4E2B7B]" />
                       </div>
-                      <div className="min-w-0">
-                        <div className="text-xs font-bold text-slate-900">{feat.title}</div>
-                        <p className="text-[11px] text-slate-600 leading-snug mt-0.5">
-                          {feat.description}
-                        </p>
-                      </div>
+                      <div className="text-sm font-bold text-slate-900">{feat.title}</div>
                     </div>
                   );
                 })}
