@@ -168,10 +168,10 @@ export default function HeroThreeBackground() {
     window.addEventListener('resize', handleResize);
 
     let frameId = 0;
-    const clock = new THREE.Clock();
+    const startTime = performance.now();
 
     const animate = () => {
-      const elapsed = clock.getElapsedTime();
+      const elapsed = (performance.now() - startTime) * 0.001;
 
       updateWave(elapsed);
       camera.position.x += (targetCamX - camera.position.x) * 0.03;

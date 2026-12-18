@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import {
-  ArrowRight,
+  ExternalLink,
   PhoneCall,
   Package,
   Link2,
@@ -8,10 +8,6 @@ import {
   ClipboardList,
   SlidersHorizontal,
 } from 'lucide-react';
-
-interface ZensosSectionProps {
-  onOpenContact: () => void;
-}
 
 const features = [
   {
@@ -65,7 +61,7 @@ const slides = [
   },
 ];
 
-export default function ZensosSection({ onOpenContact }: ZensosSectionProps) {
+export default function ZensosSection() {
   const [currentSlide, setCurrentSlide] = useState(0);
 
   useEffect(() => {
@@ -114,31 +110,37 @@ export default function ZensosSection({ onOpenContact }: ZensosSectionProps) {
                   return (
                     <div
                       key={feat.title}
-                      className="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-[#CEBBD9]/70 shadow-2xs"
+                      className="flex items-center gap-3 bg-white px-4 py-3 rounded-xl border border-[#CEBBD9]/70 shadow-2xs"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-[#EDEAF3] flex items-center justify-center shrink-0 mt-0.5">
+                      <div className="w-9 h-9 rounded-lg bg-[#EDEAF3] flex items-center justify-center shrink-0">
                         <Icon className="w-4 h-4 text-[#4E2B7B]" />
                       </div>
-                      <div className="min-w-0">
-                        <div className="text-xs font-bold text-slate-900">{feat.title}</div>
-                        <p className="text-[11px] text-slate-600 leading-snug mt-0.5">
-                          {feat.description}
-                        </p>
-                      </div>
+                      <div className="text-sm font-bold text-slate-900">{feat.title}</div>
                     </div>
                   );
                 })}
               </div>
             </div>
 
-            <div className="pt-1 flex flex-wrap items-center gap-4">
-              <button
-                onClick={onOpenContact}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white bg-[#FF6B1A] hover:bg-[#e55a0e] shadow-md shadow-orange-500/20 transition-all cursor-pointer"
+            <div className="pt-1 flex flex-wrap items-center gap-3">
+              <a
+                href="https://zensos.in/"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white bg-[#FF6B1A] hover:bg-[#e55a0e] shadow-md shadow-orange-500/20 transition-all"
               >
-                Launch Your Store
-                <ArrowRight className="w-4 h-4" />
-              </button>
+                Visit Zensos Website
+                <ExternalLink className="w-4 h-4" />
+              </a>
+              <a
+                href="https://shankaraonline.com/contact/"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-[#4E2B7B] bg-white border border-[#CEBBD9] hover:border-[#4E2B7B] transition-all"
+              >
+                Contact Us
+                <ExternalLink className="w-4 h-4" />
+              </a>
             </div>
           </div>
 

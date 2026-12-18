@@ -2,19 +2,25 @@ import { useState } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 
 interface NavbarProps {
-  onOpenContact: () => void;
+  currentPage: 'home' | 'tools';
+  onNavigateHome: (sectionId?: string) => void;
+  onOpenToolsPage: () => void;
 }
 
+const CONTACT_URL = 'https://shankaraonline.com/contact/';
+
 const navLinks = [
-  { label: 'Our Work', href: '#our-work' },
-  { label: 'Web Development', href: '#web-development' },
-  { label: 'Zensos', href: '#zensos' },
-  { label: 'Task Flow', href: '#task-flow' },
-  { label: 'WorkFrame', href: '#workframe' },
-  { label: 'ViewPoint', href: '#viewpoint' },
+  { label: 'Our Work', sectionId: 'our-work' },
+  { label: 'What We Build', sectionId: 'what-we-build' },
+  { label: 'Web Development', sectionId: 'web-development' },
+  { label: 'Zensos', sectionId: 'zensos' },
 ];
 
-export default function Navbar({ onOpenContact }: NavbarProps) {
+export default function Navbar({
+  currentPage,
+  onNavigateHome,
+  onOpenToolsPage,
+}: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -22,36 +28,54 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-24">
           {/* First Logo on White Background */}
-          <a href="#our-work" className="flex items-center shrink-0">
+          <button
+            type="button"
+            onClick={() => onNavigateHome()}
+            className="flex items-center shrink-0 cursor-pointer"
+          >
             <img
               src="/images/shankara-logo.png"
               alt="Shankara Online Solutions"
               className="h-12 sm:h-14 w-auto object-contain"
             />
-          </a>
+          </button>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-sm font-semibold text-slate-600 hover:text-[#4E2B7B] transition-colors"
+              <button
+                key={link.sectionId}
+                type="button"
+                onClick={() => onNavigateHome(link.sectionId)}
+                className="text-sm font-semibold text-slate-600 hover:text-[#4E2B7B] transition-colors cursor-pointer"
               >
                 {link.label}
-              </a>
+              </button>
             ))}
+            <button
+              type="button"
+              onClick={onOpenToolsPage}
+              className={`text-sm font-semibold transition-colors cursor-pointer ${
+                currentPage === 'tools'
+                  ? 'text-[#4E2B7B] underline underline-offset-4'
+                  : 'text-slate-600 hover:text-[#4E2B7B]'
+              }`}
+            >
+              Our Tools
+            </button>
           </nav>
 
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-3">
-            <button
-              onClick={onOpenContact}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white brand-gradient-bg shadow-md shadow-[#4E2B7B]/20 hover:opacity-95 hover:shadow-lg transition-all cursor-pointer"
+            <a
+              href={CONTACT_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white brand-gradient-bg shadow-md shadow-[#4E2B7B]/20 hover:opacity-95 hover:shadow-lg transition-all"
             >
               Start a Project
               <ArrowUpRight className="w-4 h-4" />
-            </button>
+            </a>
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -68,26 +92,39 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
         {mobileOpen && (
           <div className="md:hidden py-4 border-t border-slate-100 space-y-2">
             {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#432874]"
-              >
-                {link.label}
-              </a>
-            ))}
-            <div className="pt-2">
               <button
+                key={link.sectionId}
+                type="button"
                 onClick={() => {
                   setMobileOpen(false);
-                  onOpenContact();
+                  onNavigateHome(link.sectionId);
                 }}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-semibold text-white brand-gradient-bg cursor-pointer"
+                className="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#4E2B7B] cursor-pointer"
+              >
+                {link.label}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenToolsPage();
+              }}
+              className="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#4E2B7B] cursor-pointer"
+            >
+              Our Tools
+            </button>
+            <div className="pt-2">
+              <a
+                href={CONTACT_URL}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-semibold text-white brand-gradient-bg"
               >
                 Start a Project
                 <ArrowUpRight className="w-4 h-4" />
-              </button>
+              </a>
             </div>
           </div>
         )}
