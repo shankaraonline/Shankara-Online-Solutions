@@ -15,8 +15,8 @@ interface EcosystemSectionProps {
 const ecosystems = [
   {
     icon: ShoppingBag,
-    title: 'ZENSOS E-Commerce',
-    subtitle: 'Online Store Builder',
+    title: 'ZENSOS',
+    subtitle: 'E-Commerce',
     description:
       'Helps small sellers launch an online store in 10 minutes, share on WhatsApp & accept Razorpay with 0% commission.',
     href: 'https://zensos.in/',
@@ -25,7 +25,7 @@ const ecosystems = [
   {
     icon: Code2,
     title: 'Website Developments & Custom Tools',
-    subtitle: 'Websites & Custom Apps',
+    subtitle: 'Web Applications',
     description:
       'CMS & e-commerce websites across multiple platforms, plus custom-coded web applications built to scale.',
     href: '#web-development',
@@ -34,7 +34,7 @@ const ecosystems = [
   {
     icon: Workflow,
     title: 'Task Flow',
-    subtitle: 'Monthly Work Planner',
+    subtitle: 'Work Planner',
     description:
       'Eliminate daily follow-up calls with monthly work scheduling, daily task tracking, and client portals.',
     toolId: 'task-flow',
@@ -43,7 +43,7 @@ const ecosystems = [
   {
     icon: LayoutGrid,
     title: 'WorkFrame',
-    subtitle: 'Creative Showcase',
+    subtitle: 'Portfolio Builder',
     description:
       'Present Instagram Reels, YouTube Shorts, websites & designs in one organized, drag-and-drop portfolio.',
     toolId: 'workframe',
@@ -51,8 +51,8 @@ const ecosystems = [
   },
   {
     icon: BarChart3,
-    title: 'ViewPoint Analytics',
-    subtitle: 'Insights Dashboard',
+    title: 'ViewPoint',
+    subtitle: 'Analytics Dashboard',
     description:
       'Connects directly to Google Sheets to turn long lead & social data into quick, easy-to-read visual reports.',
     toolId: 'viewpoint',
