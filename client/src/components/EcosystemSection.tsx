@@ -15,7 +15,7 @@ interface EcosystemSectionProps {
 const ecosystems = [
   {
     icon: ShoppingBag,
-    title: 'Zensos E-Commerce',
+    title: 'ZENSOS E-Commerce',
     subtitle: 'Online Store Builder',
     description:
       'Helps small sellers launch an online store in 10 minutes, share on WhatsApp & accept Razorpay with 0% commission.',
@@ -75,7 +75,7 @@ export default function EcosystemSection({ onOpenToolsPage }: EcosystemSectionPr
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto text-center mb-10">
           <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#EDEAF3] border border-[#CEBBD9] text-[#4E2B7B] text-xs font-bold uppercase tracking-wider mb-3">
-            What We Build
+            Our Products
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
             Our Platforms &amp; <span className="brand-gradient-text">Digital Solutions</span>

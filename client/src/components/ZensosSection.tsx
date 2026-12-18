@@ -84,7 +84,7 @@ export default function ZensosSection() {
             <div>
               <img
                 src="/images/zensos-logo.png"
-                alt="Zensos"
+                alt="ZENSOS"
                 className="h-12 sm:h-14 w-auto object-contain"
               />
               <p className="mt-2 text-sm font-bold tracking-wide text-[#FF6B1A]">
@@ -129,7 +129,7 @@ export default function ZensosSection() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white bg-[#FF6B1A] hover:bg-[#e55a0e] shadow-md shadow-orange-500/20 transition-all"
               >
-                Visit Zensos Website
+                Visit ZENSOS Website
                 <ExternalLink className="w-4 h-4" />
               </a>
               <a

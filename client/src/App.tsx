@@ -33,9 +33,7 @@ export function App() {
   return (
     <div className="min-h-screen bg-white text-slate-900 flex flex-col">
       <Navbar
-        currentPage={page}
         onNavigateHome={handleNavigateHome}
-        onOpenToolsPage={() => handleOpenToolsPage()}
       />
 
       <main className="flex-1">
