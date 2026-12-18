@@ -3,8 +3,9 @@ import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import EcosystemSection from './components/EcosystemSection';
 import WebDevelopmentSection from './components/WebDevelopmentSection';
-import ZensosSection from './components/ZensosSection';
-import ToolsPreviewSection from './components/ToolsPreviewSection';
+// import ZensosSection from './components/ZensosSection';
+// import ToolsPreviewSection from './components/ToolsPreviewSection';
+import CtaSection from './components/CtaSection';
 import ToolsDetailPage from './components/ToolsDetailPage';
 import Footer from './components/Footer';
 
@@ -32,9 +33,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-white text-slate-900 flex flex-col">
-      <Navbar
-        onNavigateHome={handleNavigateHome}
-      />
+      <Navbar onNavigateHome={handleNavigateHome} />
 
       <main className="flex-1">
         {page === 'tools' ? (
@@ -47,17 +46,19 @@ export function App() {
             {/* 1st Section: Hero */}
             <HeroSection />
 
-            {/* 2nd Section: What We Build (3-Column Grid) */}
+            {/* 2nd Section: Our Products (5 Boxes -> Internal Tools Page) */}
             <EcosystemSection onOpenToolsPage={handleOpenToolsPage} />
 
-            {/* 3rd Section: Tailored Web Solutions (Single Column) */}
+            {/* 3rd Section: Tailored Web Solutions */}
             <WebDevelopmentSection />
 
-            {/* 4th Section: Zensos (Direct External Link) */}
+            {/* Commented out on landing page — moved to internal ToolsDetailPage
             <ZensosSection />
-
-            {/* 5th Section: Tools Overview + Button to Internal Tools Page */}
             <ToolsPreviewSection onOpenToolsPage={handleOpenToolsPage} />
+            */}
+
+            {/* 4th Section: Hostinger Partner CTA */}
+            <CtaSection />
           </>
         )}
       </main>
