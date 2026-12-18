@@ -86,7 +86,7 @@ export default function EcosystemSection({ onOpenToolsPage }: EcosystemSectionPr
                         <img
                           src={item.iconSrc}
                           alt={item.title}
-                          className="w-6 h-6 object-contain"
+                          className="w-9 h-9 object-contain"
                         />
                       ) : (
                         Icon && <Icon className="w-5 h-5" />
