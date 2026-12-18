@@ -2,25 +2,13 @@ import { useState } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 
 interface NavbarProps {
-  currentPage: 'home' | 'tools';
   onNavigateHome: (sectionId?: string) => void;
-  onOpenToolsPage: () => void;
 }
 
 const CONTACT_URL = 'https://shankaraonline.com/contact/';
+const OTHER_SERVICES_URL = 'https://shankaraonline.com/';
 
-const navLinks = [
-  { label: 'Our Work', sectionId: 'our-work' },
-  { label: 'What We Build', sectionId: 'what-we-build' },
-  { label: 'Web Development', sectionId: 'web-development' },
-  { label: 'Zensos', sectionId: 'zensos' },
-];
-
-export default function Navbar({
-  currentPage,
-  onNavigateHome,
-  onOpenToolsPage,
-}: NavbarProps) {
+export default function Navbar({ onNavigateHome }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -42,27 +30,29 @@ export default function Navbar({
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <button
-                key={link.sectionId}
-                type="button"
-                onClick={() => onNavigateHome(link.sectionId)}
-                className="text-sm font-semibold text-slate-600 hover:text-[#4E2B7B] transition-colors cursor-pointer"
-              >
-                {link.label}
-              </button>
-            ))}
             <button
               type="button"
-              onClick={onOpenToolsPage}
-              className={`text-sm font-semibold transition-colors cursor-pointer ${
-                currentPage === 'tools'
-                  ? 'text-[#4E2B7B] underline underline-offset-4'
-                  : 'text-slate-600 hover:text-[#4E2B7B]'
-              }`}
+              onClick={() => onNavigateHome('what-we-build')}
+              className="text-sm font-semibold text-slate-600 hover:text-[#4E2B7B] transition-colors cursor-pointer"
             >
-              Our Tools
+              Our Products
             </button>
+            <button
+              type="button"
+              onClick={() => onNavigateHome('web-development')}
+              className="text-sm font-semibold text-slate-600 hover:text-[#4E2B7B] transition-colors cursor-pointer"
+            >
+              Web Development
+            </button>
+            <a
+              href={OTHER_SERVICES_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-[#4E2B7B] transition-colors"
+            >
+              Other Services
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
           </nav>
 
           {/* Desktop CTA */}
@@ -91,29 +81,36 @@ export default function Navbar({
         {/* Mobile Drawer */}
         {mobileOpen && (
           <div className="md:hidden py-4 border-t border-slate-100 space-y-2">
-            {navLinks.map((link) => (
-              <button
-                key={link.sectionId}
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onNavigateHome(link.sectionId);
-                }}
-                className="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#4E2B7B] cursor-pointer"
-              >
-                {link.label}
-              </button>
-            ))}
             <button
               type="button"
               onClick={() => {
                 setMobileOpen(false);
-                onOpenToolsPage();
+                onNavigateHome('what-we-build');
               }}
               className="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#4E2B7B] cursor-pointer"
             >
-              Our Tools
+              Our Products
             </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onNavigateHome('web-development');
+              }}
+              className="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#4E2B7B] cursor-pointer"
+            >
+              Web Development
+            </button>
+            <a
+              href={OTHER_SERVICES_URL}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center justify-between w-full px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#4E2B7B]"
+            >
+              Other Services
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
             <div className="pt-2">
               <a
                 href={CONTACT_URL}

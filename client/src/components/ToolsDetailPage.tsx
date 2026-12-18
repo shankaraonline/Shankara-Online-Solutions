@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import ZensosSection from './ZensosSection';
 import {
   ArrowLeft,
   ExternalLink,
@@ -312,10 +313,13 @@ export default function ToolsDetailPage({
             Our Built-In-House <span className="text-[#AC90C1]">Business Tools</span>
           </h1>
           <p className="mt-3 text-base sm:text-lg text-[#EDEAF3]/85 max-w-2xl leading-relaxed">
-            Explore full details of Task Flow, WorkFrame, ViewPoint, and ShankaraOM.
+            Explore full details of ZENSOS, Task Flow, WorkFrame, ViewPoint, and ShankaraOM.
           </p>
         </div>
       </section>
+
+      {/* First Section on Internal Tools Page: ZENSOS */}
+      <ZensosSection />
 
       {/* Alternating Left Info / Right Features -> Opposite */}
       {toolDetails.map((tool, index) => {

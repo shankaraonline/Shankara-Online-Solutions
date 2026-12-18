@@ -20,7 +20,7 @@ export default function Footer({ onNavigateHome, onOpenToolsPage }: FooterProps)
             />
             <p className="text-sm text-slate-600 leading-relaxed">
               Building scalable digital products, custom web applications, CMS websites,
-              e-commerce platforms like Zensos, and practical internal business tools.
+              e-commerce platforms like ZENSOS, and practical internal business tools.
             </p>
           </div>
 
@@ -44,7 +44,7 @@ export default function Footer({ onNavigateHome, onOpenToolsPage }: FooterProps)
               onClick={() => onNavigateHome('zensos')}
               className="text-sm font-semibold text-slate-600 hover:text-[#4E2B7B] transition-colors cursor-pointer"
             >
-              Zensos
+              ZENSOS
             </button>
             <button
               type="button"
