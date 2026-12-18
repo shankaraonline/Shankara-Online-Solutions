@@ -3,14 +3,11 @@ import { ArrowUpRight } from 'lucide-react';
 interface FooterProps {
   onNavigateHome: (sectionId?: string) => void;
   onOpenToolsPage: () => void;
-  onOpenContact: () => void;
 }
 
-export default function Footer({
-  onNavigateHome,
-  onOpenToolsPage,
-  onOpenContact,
-}: FooterProps) {
+const CONTACT_URL = 'https://shankaraonline.com/contact/';
+
+export default function Footer({ onNavigateHome, onOpenToolsPage }: FooterProps) {
   return (
     <footer className="bg-white border-t border-[#EDEAF3] py-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -56,13 +53,15 @@ export default function Footer({
             >
               Our Tools
             </button>
-            <button
-              onClick={onOpenContact}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-semibold text-white brand-gradient-bg hover:opacity-95 transition-all cursor-pointer"
+            <a
+              href={CONTACT_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-semibold text-white brand-gradient-bg hover:opacity-95 transition-all"
             >
               Contact Us
               <ArrowUpRight className="w-4 h-4" />
-            </button>
+            </a>
           </div>
         </div>
 

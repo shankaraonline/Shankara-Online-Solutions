@@ -1,11 +1,9 @@
 import { ArrowRight, Layers } from 'lucide-react';
 import HeroThreeBackground from './HeroThreeBackground';
 
-interface HeroSectionProps {
-  onOpenContact: () => void;
-}
+const CONTACT_URL = 'https://shankaraonline.com/contact/';
 
-export default function HeroSection({ onOpenContact }: HeroSectionProps) {
+export default function HeroSection() {
   return (
     <section
       id="our-work"
@@ -34,13 +32,15 @@ export default function HeroSection({ onOpenContact }: HeroSectionProps) {
             Explore Our Work
             <ArrowRight className="w-4 h-4" />
           </a>
-          <button
-            onClick={onOpenContact}
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold text-white bg-white/10 border border-white/25 backdrop-blur-xs hover:bg-white/20 hover:-translate-y-0.5 transition-all cursor-pointer"
+          <a
+            href={CONTACT_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold text-white bg-white/10 border border-white/25 backdrop-blur-xs hover:bg-white/20 hover:-translate-y-0.5 transition-all"
           >
             <Layers className="w-4 h-4 text-[#CEBBD9]" />
             Discuss Your Project
-          </button>
+          </a>
         </div>
       </div>
     </section>

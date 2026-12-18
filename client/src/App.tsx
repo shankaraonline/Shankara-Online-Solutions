@@ -7,10 +7,8 @@ import ZensosSection from './components/ZensosSection';
 import ToolsPreviewSection from './components/ToolsPreviewSection';
 import ToolsDetailPage from './components/ToolsDetailPage';
 import Footer from './components/Footer';
-import ContactModal from './components/ContactModal';
 
 export function App() {
-  const [contactOpen, setContactOpen] = useState(false);
   const [page, setPage] = useState<'home' | 'tools'>('home');
   const [activeToolId, setActiveToolId] = useState<string | undefined>(undefined);
 
@@ -38,7 +36,6 @@ export function App() {
         currentPage={page}
         onNavigateHome={handleNavigateHome}
         onOpenToolsPage={() => handleOpenToolsPage()}
-        onOpenContact={() => setContactOpen(true)}
       />
 
       <main className="flex-1">
@@ -46,18 +43,17 @@ export function App() {
           <ToolsDetailPage
             activeToolId={activeToolId}
             onBackHome={() => handleNavigateHome()}
-            onOpenContact={() => setContactOpen(true)}
           />
         ) : (
           <>
             {/* 1st Section: Hero */}
-            <HeroSection onOpenContact={() => setContactOpen(true)} />
+            <HeroSection />
 
             {/* 2nd Section: What We Build (3-Column Grid) */}
             <EcosystemSection onOpenToolsPage={handleOpenToolsPage} />
 
             {/* 3rd Section: Tailored Web Solutions (Single Column) */}
-            <WebDevelopmentSection onOpenContact={() => setContactOpen(true)} />
+            <WebDevelopmentSection />
 
             {/* 4th Section: Zensos (Direct External Link) */}
             <ZensosSection />
@@ -71,10 +67,7 @@ export function App() {
       <Footer
         onNavigateHome={handleNavigateHome}
         onOpenToolsPage={() => handleOpenToolsPage()}
-        onOpenContact={() => setContactOpen(true)}
       />
-
-      <ContactModal isOpen={contactOpen} onClose={() => setContactOpen(false)} />
     </div>
   );
 }

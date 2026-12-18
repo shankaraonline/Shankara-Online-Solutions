@@ -5,8 +5,9 @@ interface NavbarProps {
   currentPage: 'home' | 'tools';
   onNavigateHome: (sectionId?: string) => void;
   onOpenToolsPage: () => void;
-  onOpenContact: () => void;
 }
+
+const CONTACT_URL = 'https://shankaraonline.com/contact/';
 
 const navLinks = [
   { label: 'Our Work', sectionId: 'our-work' },
@@ -19,7 +20,6 @@ export default function Navbar({
   currentPage,
   onNavigateHome,
   onOpenToolsPage,
-  onOpenContact,
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -67,13 +67,15 @@ export default function Navbar({
 
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-3">
-            <button
-              onClick={onOpenContact}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white brand-gradient-bg shadow-md shadow-[#4E2B7B]/20 hover:opacity-95 hover:shadow-lg transition-all cursor-pointer"
+            <a
+              href={CONTACT_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white brand-gradient-bg shadow-md shadow-[#4E2B7B]/20 hover:opacity-95 hover:shadow-lg transition-all"
             >
               Start a Project
               <ArrowUpRight className="w-4 h-4" />
-            </button>
+            </a>
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -113,16 +115,16 @@ export default function Navbar({
               Our Tools
             </button>
             <div className="pt-2">
-              <button
-                onClick={() => {
-                  setMobileOpen(false);
-                  onOpenContact();
-                }}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-semibold text-white brand-gradient-bg cursor-pointer"
+              <a
+                href={CONTACT_URL}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-semibold text-white brand-gradient-bg"
               >
                 Start a Project
                 <ArrowUpRight className="w-4 h-4" />
-              </button>
+              </a>
             </div>
           </div>
         )}

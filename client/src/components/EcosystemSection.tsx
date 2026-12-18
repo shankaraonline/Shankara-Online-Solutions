@@ -61,9 +61,9 @@ const ecosystems = [
   {
     icon: FileSpreadsheet,
     title: 'ShankaraOM',
-    subtitle: 'Operations & Invoicing',
+    subtitle: 'Business & Finance Suite',
     description:
-      'Unifies client tasks for your operations team and generates invoices automatically — no scattered docs or duplicate files.',
+      'Automate invoices, quotations, client closure, payrolls, income & expenses, subscriptions, compliance, and profitability reports.',
     toolId: 'shankara-om',
     external: false,
   },

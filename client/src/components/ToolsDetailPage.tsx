@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import {
   ArrowLeft,
-  ArrowRight,
   ExternalLink,
   ShieldCheck,
   Users,
@@ -29,16 +28,21 @@ import {
   FolderPlus,
   Share,
   Receipt,
-  Files,
-  ClipboardCheck,
-  FileCheck2,
+  FileText,
+  Wallet,
+  CreditCard,
+  ShieldAlert,
+  PieChart,
+  LineChart,
+  CheckCircle2,
 } from 'lucide-react';
 
 interface ToolsDetailPageProps {
   activeToolId?: string;
   onBackHome: () => void;
-  onOpenContact: () => void;
 }
+
+const CONTACT_URL = 'https://shankaraonline.com/contact/';
 
 const toolDetails = [
   {
@@ -96,7 +100,6 @@ const toolDetails = [
         description: 'Managers and clients always know which tasks are pending, active, or done.',
       },
     ],
-    ctaLabel: 'Request a Demo',
   },
   {
     id: 'workframe',
@@ -156,7 +159,7 @@ const toolDetails = [
       },
     ],
     externalUrl: 'https://workframe-shankaraonline.vercel.app/',
-    ctaLabel: 'View Live Showcase',
+    externalLabel: 'View Live Showcase',
   },
   {
     id: 'viewpoint',
@@ -215,71 +218,70 @@ const toolDetails = [
         description: 'Easily add new marketing verticals like SEO or OTT as your business grows.',
       },
     ],
-    ctaLabel: 'Explore ViewPoint',
   },
   {
     id: 'shankara-om',
-    badge: 'Operations & Billing System',
+    badge: 'Business Operations & Finance Suite',
     name: 'ShankaraOM',
-    tagline: 'Operations Management & Automated Invoicing Under One Roof',
+    tagline: 'Automated Invoicing, Quotations, Payrolls & Profitability',
     description:
-      'Solves Operations Management so the operations team knows every client task clearly and generates invoices effortlessly — no more complex design patterns on doc files, no more file structuring, and no saving multiple copies.',
+      'A comprehensive tool for entrepreneurs and small businesses to automate generating invoices, draft quotations, track client closure, manage payrolls, income and expenses, subscriptions and compliance, client profitability, reports and analytics.',
     icon: FileSpreadsheet,
     leftCards: [
       {
-        icon: Users,
-        title: 'Operations Team Visibility',
-        description:
-          'Client tasks are immediately visible to the operations team with clear ownership.',
-      },
-      {
         icon: Receipt,
-        title: 'Automated Invoice Generation',
-        description: 'Generate accurate client invoices directly without manual document editing.',
-      },
-      {
-        icon: Files,
-        title: 'No Complex Doc Patterns',
+        title: 'Automated Invoices & Quotations',
         description:
-          'Eliminates manual Word/Doc formatting, folder structuring, and saving multiple copies.',
+          'Generate professional invoices and draft client quotations quickly without manual doc templates.',
       },
       {
-        icon: ClipboardCheck,
-        title: 'All Under One Roof',
-        description: 'Task tracking, operations coordination, and billing together in one place.',
+        icon: CheckCircle2,
+        title: 'Client Closure Tracking',
+        description:
+          'Track client deals from quotation to closure and keep your operations team aligned.',
+      },
+      {
+        icon: Wallet,
+        title: 'Payrolls, Income & Expenses',
+        description:
+          'Manage team payrolls alongside daily business income and expenses in one place.',
+      },
+      {
+        icon: CreditCard,
+        title: 'Subscriptions & Compliance',
+        description:
+          'Never miss a renewal or filing with a built-in subscriptions and compliance tracker.',
       },
     ],
-    rightHeading: 'Simpler Operations & Instant Invoicing',
+    rightHeading: 'Complete Financial & Operational Clarity',
     rightCards: [
       {
-        icon: FileCheck2,
-        title: 'Zero File Clutter',
-        description: 'No more searching through folders or managing duplicate file versions.',
+        icon: PieChart,
+        title: 'Client Profitability',
+        description: 'See exact margins and profitability per client at a glance.',
       },
       {
-        icon: Receipt,
-        title: 'Faster Client Billing',
-        description: 'Create and share professional invoices in seconds once tasks are completed.',
+        icon: LineChart,
+        title: 'Reports & Analytics',
+        description: 'Instant financial and operational reports for smarter business decisions.',
       },
       {
-        icon: Users,
-        title: 'Aligned Teams',
-        description: 'Client deliverables and operations updates stay synced automatically.',
+        icon: FileText,
+        title: 'No Scattered Doc Copies',
+        description: 'Eliminates manual file structuring and saving multiple document versions.',
       },
       {
-        icon: ClipboardCheck,
-        title: 'Effortless Management',
-        description: 'Everything your operations team needs in one clean, unified system.',
+        icon: ShieldAlert,
+        title: 'Built for Small Businesses',
+        description: 'Everything entrepreneurs need to run operations and finances under one roof.',
       },
     ],
-    ctaLabel: 'Request ShankaraOM Demo',
   },
 ];
 
 export default function ToolsDetailPage({
   activeToolId,
   onBackHome,
-  onOpenContact,
 }: ToolsDetailPageProps) {
   useEffect(() => {
     if (activeToolId) {
@@ -374,27 +376,31 @@ export default function ToolsDetailPage({
                     })}
                   </div>
 
-                  <div className="pt-1">
-                    {tool.externalUrl ? (
+                  <div className="pt-1 flex flex-wrap items-center gap-3">
+                    {tool.externalUrl && (
                       <a
                         href={tool.externalUrl}
                         target="_blank"
                         rel="noreferrer"
                         className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white brand-gradient-bg shadow-md shadow-[#4E2B7B]/20 hover:opacity-95 transition-all"
                       >
-                        {tool.ctaLabel}
+                        {tool.externalLabel}
                         <ExternalLink className="w-4 h-4" />
                       </a>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={onOpenContact}
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white brand-gradient-bg shadow-md shadow-[#4E2B7B]/20 hover:opacity-95 transition-all cursor-pointer"
-                      >
-                        {tool.ctaLabel}
-                        <ArrowRight className="w-4 h-4" />
-                      </button>
                     )}
+                    <a
+                      href={CONTACT_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={`inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-all ${
+                        tool.externalUrl
+                          ? 'text-[#4E2B7B] bg-white border border-[#CEBBD9] hover:border-[#4E2B7B]'
+                          : 'text-white brand-gradient-bg shadow-md shadow-[#4E2B7B]/20 hover:opacity-95'
+                      }`}
+                    >
+                      Contact Us
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
                   </div>
                 </div>
 

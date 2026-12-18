@@ -127,7 +127,7 @@ export default function ZensosSection() {
               </div>
             </div>
 
-            <div className="pt-1 flex flex-wrap items-center gap-4">
+            <div className="pt-1 flex flex-wrap items-center gap-3">
               <a
                 href="https://zensos.in/"
                 target="_blank"
@@ -135,6 +135,15 @@ export default function ZensosSection() {
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white bg-[#FF6B1A] hover:bg-[#e55a0e] shadow-md shadow-orange-500/20 transition-all"
               >
                 Visit Zensos Website
+                <ExternalLink className="w-4 h-4" />
+              </a>
+              <a
+                href="https://shankaraonline.com/contact/"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-[#4E2B7B] bg-white border border-[#CEBBD9] hover:border-[#4E2B7B] transition-all"
+              >
+                Contact Us
                 <ExternalLink className="w-4 h-4" />
               </a>
             </div>

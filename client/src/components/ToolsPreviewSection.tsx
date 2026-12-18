@@ -12,6 +12,8 @@ interface ToolsPreviewSectionProps {
   onOpenToolsPage: (toolId?: string) => void;
 }
 
+const CONTACT_URL = 'https://shankaraonline.com/contact/';
+
 const previewTools = [
   {
     id: 'task-flow',
@@ -61,17 +63,17 @@ const previewTools = [
   },
   {
     id: 'shankara-om',
-    badge: 'Operations & Billing System',
+    badge: 'Business Operations & Finance Suite',
     name: 'ShankaraOM',
-    tagline: 'Operations Management & Automated Invoicing Under One Roof',
+    tagline: 'Automated Invoicing, Quotations, Payrolls & Profitability',
     summary:
-      'Gives the operations team complete visibility into client tasks and generates invoices automatically — no more complex doc templates, manual folder structuring, or saving multiple copies.',
+      'A comprehensive tool for entrepreneurs and small businesses to automate generating invoices, draft quotations, track client closure, manage payrolls, income and expenses, subscriptions, compliance, client profitability, reports and analytics.',
     icon: FileSpreadsheet,
-    previewTitle: 'Unified Operations & Invoicing',
+    previewTitle: 'All-in-One Business Management',
     previewItems: [
-      'Client Tasks Visible to Operations Team',
-      'Automated Client Invoice Generation',
-      'Zero Duplicate Docs or Scattered Folders',
+      'Automated Invoices, Quotations & Client Closure',
+      'Payrolls, Income & Expenses + Subscriptions Tracker',
+      'Compliance, Client Profitability & Analytics Reports',
     ],
   },
 ];
@@ -93,7 +95,7 @@ export default function ToolsPreviewSection({ onOpenToolsPage }: ToolsPreviewSec
           >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                {/* Info Column (Short Intro + Know More Button) */}
+                {/* Info Column (Short Intro + Know More & Contact Us Buttons) */}
                 <div
                   className={`lg:col-span-6 space-y-5 ${
                     isReversed ? 'lg:order-2' : 'lg:order-1'
@@ -136,6 +138,16 @@ export default function ToolsPreviewSection({ onOpenToolsPage }: ToolsPreviewSec
                         <ExternalLink className="w-4 h-4" />
                       </a>
                     )}
+
+                    <a
+                      href={CONTACT_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold text-[#4E2B7B] bg-white border border-[#CEBBD9] hover:border-[#4E2B7B] transition-all"
+                    >
+                      Contact Us
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
                   </div>
                 </div>
 

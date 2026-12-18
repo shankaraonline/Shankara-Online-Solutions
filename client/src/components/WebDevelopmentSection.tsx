@@ -19,9 +19,7 @@ import {
   SiCloudflare,
 } from 'react-icons/si';
 
-interface WebDevelopmentSectionProps {
-  onOpenContact: () => void;
-}
+const CONTACT_URL = 'https://shankaraonline.com/contact/';
 
 const technologies = [
   { name: 'WordPress', icon: SiWordpress, color: '#21759B' },
@@ -43,7 +41,7 @@ const technologies = [
   { name: 'Cloudflare', icon: SiCloudflare, color: '#F38020' },
 ];
 
-export default function WebDevelopmentSection({ onOpenContact }: WebDevelopmentSectionProps) {
+export default function WebDevelopmentSection() {
   return (
     <section id="web-development" className="bg-white py-12 sm:py-16 border-b border-[#EDEAF3]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -93,13 +91,15 @@ export default function WebDevelopmentSection({ onOpenContact }: WebDevelopmentS
             </div>
 
             <div className="pt-1">
-              <button
-                onClick={onOpenContact}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white brand-gradient-bg shadow-md shadow-[#4E2B7B]/20 hover:opacity-95 hover:-translate-y-0.5 transition-all cursor-pointer"
+              <a
+                href={CONTACT_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white brand-gradient-bg shadow-md shadow-[#4E2B7B]/20 hover:opacity-95 hover:-translate-y-0.5 transition-all"
               >
-                Discuss Your Website
+                Contact Us
                 <ArrowUpRight className="w-4 h-4" />
-              </button>
+              </a>
             </div>
           </div>
 
