@@ -1,6 +1,5 @@
 import {
   ArrowRight,
-  ShoppingBag,
   Workflow,
   LayoutGrid,
   BarChart3,
@@ -13,7 +12,7 @@ interface EcosystemSectionProps {
 
 const ecosystems = [
   {
-    icon: ShoppingBag,
+    iconSrc: '/images/favico.png',
     title: 'ZENSOS',
     subtitle: 'E-Commerce',
     description:
@@ -83,7 +82,15 @@ export default function EcosystemSection({ onOpenToolsPage }: EcosystemSectionPr
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <div className="w-11 h-11 rounded-xl bg-[#EDEAF3] border border-[#CEBBD9] text-[#4E2B7B] flex items-center justify-center group-hover:bg-[#4E2B7B] group-hover:text-white transition-colors">
-                      <Icon className="w-5 h-5" />
+                      {item.iconSrc ? (
+                        <img
+                          src={item.iconSrc}
+                          alt={item.title}
+                          className="w-6 h-6 object-contain"
+                        />
+                      ) : (
+                        Icon && <Icon className="w-5 h-5" />
+                      )}
                     </div>
                     <span className="text-[11px] font-bold uppercase tracking-wider text-[#6D4A9E] bg-[#EDEAF3]/80 px-2.5 py-1 rounded-full">
                       {item.subtitle}
