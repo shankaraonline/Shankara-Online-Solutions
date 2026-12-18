@@ -94,9 +94,9 @@ export default function ZensosSection() {
 
             {/* Short Intro */}
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
-              A free plug-and-play online store builder where local sellers can launch their own
-              shop in under 10 minutes, share links on WhatsApp, and receive direct Razorpay
-              payments with zero commission.
+              A plug-and-play online store builder where local sellers can launch their own shop
+              in under 10 minutes, share links on WhatsApp, and receive direct Razorpay payments
+              with zero commission.
             </p>
 
             {/* Key Features Grid */}
